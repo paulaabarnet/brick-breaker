@@ -1,6 +1,8 @@
 # BrickBreaker
 
-Joc de trencar totxos per al navegador, fet amb HTML, CSS i JavaScript per a l'assignatura universitària Laboratori Multimèdia.
+Joc de trencar totxos per al navegador, fet amb HTML, CSS i JavaScript.
+
+> **Projecte universitari** de l'assignatura **Laboratori Multimèdia**, de **primer curs** de carrera.
 
 **[Juga-hi en línia](https://paulaabarnet.github.io/brick-breaker/)**
 

@@ -1,0 +1,293 @@
+* { padding: 0; margin: 0; }
+
+/* Estil base de la pàgina */
+body {
+    text-align:center;
+	align-content: center;
+	color: #eee;
+    background-image: url(../images/fons_inici2.jpg);
+	background-size: cover;
+}
+
+/* ---CONTENIDORS------------------------------------------------------------ */
+/* Contenidor canvas de joc */
+#joc{
+	position:relative;
+	margin: 20px auto;
+	width: 740px;
+	height: 400px;
+	background: rgba(7, 26, 56, 0.5);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 24px;
+	box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+	backdrop-filter: blur(8px);
+	display: block;
+	overflow: hidden;
+}
+/*Conté les dues caixes inicials. Necesitem per poder posarles en paral.lel*/
+#pantallaInici{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+/*Per definir les dues caixes*/
+#MainIniciBox, #puntuacioBox{
+    background: rgba(247, 245, 245, 0.092);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	margin: 0 20px;
+}
+
+#barraJoc{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 2rem;
+	font-weight: bold;   
+    background: linear-gradient(#ffffff, #b2a94c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+	margin-bottom: -20px;
+}
+
+/*Caixa on es trben les variables per jugar*/
+#MainIniciBox{
+	width: 300px;
+	min-width: 150px;
+	padding: 30px;
+}
+
+/*Caixa on es troba el record d'altres partides*/
+#puntuacioBox{
+	width: auto;
+	min-width: 130px;
+	padding: 20px;
+}
+div.btnNivell{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+/*Barra inferior amb els controls de so i reinici*/
+footer{
+	position:relative;
+	max-width: 550px;
+	margin: 20px auto auto;
+	padding: 10px 15px;
+	display: flex;
+	justify-content: space-between;
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 20px;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+#fiJoc {
+	text-align:center;
+	align-content: center;
+	height: 300px;
+	width: 100%;
+  	overflow: hidden;
+	position:fixed;
+	top:200px;
+}
+
+aside{
+	position: fixed;
+	left: 50%;
+	top:230px;
+	margin-left: 420px;
+	margin-right: 100px;
+	width: fit-content;
+	text-align:start;
+	padding: 20px 25px;
+	background: rgba(247, 245, 245, 0.092);
+	backdrop-filter: blur(15px);
+	border: 2px solid rgba(255, 255, 255, 0.1);
+	border-radius: 20px;
+	box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+	color: #c9d7e6;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/*La linia de separació*/
+hr{	margin: 20px 0; }
+
+/* ---TIPUS DE LLETRA------------------------------------------------------------ */
+/*Estil Compte Enrere*/
+#contador{
+	position: fixed;
+  	top: 250px;
+  	left: 0;
+  	right: 0;
+  	bottom: 0;
+	font-family: impact, serif;
+    color: #6179ffd5;
+	font-size: 15rem;
+}
+
+h1{
+    font-size: 4.5rem;
+	font-style: italic;
+    background: linear-gradient(#2d73ff,#ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+	margin-top: 20px;
+	margin-bottom: 20px;
+}
+
+#pantallaInici label { 
+	font-weight: bold;   
+	text-align:left;
+    margin-bottom: 2px;
+    color: #c9d7e6;
+    font-size: 1rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+	display: block;
+}
+
+ol{
+	text-align: left;
+	margin-left: 20px;
+	margin-top: 5px;
+	color: #c9d7e6;
+}
+ul{
+	text-align: left;
+	margin-left: 10px;
+	margin-top: 10px;
+}
+li{
+	font-size: 1.1rem;
+	margin-bottom: 5px;
+}
+
+
+#fiJoc p {
+	font-family: 'Trebuchet MS', serif;
+	font-size: 2em;
+	color: rgb(207, 207, 207);
+	margin: 20px;
+}
+
+ #fiJoc h2{
+    font-size: 4.5em;
+    color: #fff;
+	 font-family: 'Trebuchet MS', serif;
+	font-weight: bolder;
+    text-shadow: 0 0 5px #ff005e, 0 0 10px #ff005e, 0 0 20px #ff005e, 0 0 40px #ff005e, 0 0 80px #ff005e;
+    animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {
+    0% {text-shadow: 0 0 5px #ff005e, 0 0 10px #ff005e, 0 0 20px #ff005e, 0 0 40px #ff005e, 0 0 80px #ff005e;}
+    100% {text-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff, 0 0 40px #00d4ff, 0 0 80px #00d4ff, 0 0 160px #00d4ff;}
+}
+
+/* ---INPUTS/BOTONS------------------------------------------------------------ */
+/*Estils de INPUT Text (Nom d'usuari)*/
+#nomJugador[type=text]{
+	margin-bottom: 10px;
+	padding: 5px;
+	width: 100%;
+	border: 1px solid #d0d3d169;
+	border-radius:5px;
+	background-color: #ffffff23;
+    font-size: 14px;
+	color: #c9d7e6;
+	height: 20px;
+}
+	
+/*BASIC de tots els botons*/
+button {
+    padding: 10px 10px;
+	border: #000000;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/*Botó per comemnçar a JUGAR*/
+#btnJugar {
+    background-color: rgb(67, 82, 168);
+    color: rgb(205, 225, 255);
+    font-size: 17px;
+    width: 100%;
+    letter-spacing: 2px;
+	height: 60px;
+}
+#btnJugar:hover {
+    background: rgb(103, 155, 174);
+	transform:scale(1.1, 1.1);
+	transition-duration: 0.3s;
+    box-shadow: 
+        0 15px 30px rgba(94, 142, 255, 0.476),
+        0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/*Botons de NIVELL*/
+.btnNivell button{    
+    color: rgb(26, 26, 26);
+    font-size: 13px;
+	width: 33%;
+	margin:0 3px;
+	min-width:fit-content;
+	height: 45px;
+}
+#nvll1{ background-color: #ade0b3; }
+#nvll2 { background-color: #e0ddad; }
+#nvll3 {background-color: #e0b0ad;}
+
+/*Botons de FOOTER (so, enrere, eliminar)*/
+/*Basic els tres Botons*/
+footer button{
+	height: 30px;
+	width: 30px;
+	background-size: 97%;
+}
+.btn-turnSo{ background-image:url(../images/SoOn.jpg); }
+.btn-enrere{ background-image:url(../images/IconeEnrere.jpg); }
+.btn-eliminar{ background-image:url(../images/InconaEliminar.jpg); }
+
+.btn-turnSo:focus{
+	background-image:url(../images/SoOff.jpg);
+}
+
+/*Boton Enrere*/
+.btn-enrere{
+	background-image:url(../images/IconeEnrere.jpg);
+	background-size: 94%;
+	height: 30px;
+	width: 30px;
+}
+
+/*Botons EliminarJSON*/
+.btn-eliminar{
+	background-image:url(../images/InconaEliminar.jpg);
+	background-size: 99%;
+	height: 30px;
+	width: 30px;
+}
+/*----IMATGES------------------------------------------------------*/
+#vides{
+	height: 70px;
+	margin-left: 50px;
+}
+
+#lateral img{
+	height: 25px;
+}
+
+#lateral {
+    text-align: center;
+}
+
+#lateral h2 {
+    text-align: left;
+}

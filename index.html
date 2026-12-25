@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>BreackOut / P200-G103-5</title>
+    <link rel="stylesheet" href="css/estils.css">
+
+</head>
+
+<body>
+    <header>
+        <h1>BrickBreaker</h1>
+    </header>
+    <div id="pantallaInici">
+        <div id="MainIniciBox">
+            <label for="nomJugador">Introdueix el teu nom: </label>
+            <input type="text" id="nomJugador" name="nomJugador" placeholder="Nom d'usuari" min="1" max="20" />
+            <label>Selecciona el nivell:</label>
+            <div class="btnNivell">
+                <button id="nvll1" data-nvll="1">Fàcil</button>
+                <button id="nvll2" data-nvll="2">Intermig</button>
+                <button id="nvll3" data-nvll="3">Difícil</button>
+            </div>
+            <hr>
+            <button id="btnJugar">JUGAR</button>
+        </div>
+        <div id="puntuacioBox">
+            <h2>Top 5</h2>
+            <p id="topList"></p>
+        </div>
+    </div>
+    <div id="barraJoc" style="display: none;">
+        <p id="puntuacio"></p>
+        <img id="vides" src="images/Vida3.png" alt="Vides">
+    </div>
+    <canvas id="joc" style="display: none;"></canvas>
+    <p id="contador" style="display: none;">3</p>
+    <div id="fiJoc" style="display: none;">
+        <h2 id="textJoc"></h2>
+        <p id="puntsFinal"></p>
+        <button id="seguentNivell" style="display: none;">Següent Nivell</button>
+    </div>
+    <aside id="lateral" style="display: none;">
+        <h2>Controls</h2>
+        <p>Moviment de la pala:</p>
+        <div style="text-align: center;">
+            <img src="images/TeclaFletxaEsq.png" style="height:25px">
+            i
+            <img src="images/TeclaFletxaDrt.png" style="height:25px">
+        </div>
+        <hr>
+        <h2>Tipus de Totxos</h2>
+        <ul style="list-style: none; padding-left: 10px;">
+            <li><img src="images/TotxoGris.png"> : 5 punts.</li>
+            <li><img src="images/TotxoBlau.png"> : 10 punts.</li>
+            <li><img src="images/TotxoOr.png"> : 20 punts.</li>
+            <li><img src="images/TotxoVermell.png"> : + 1 vida.</li>
+        </ul>
+    </aside>
+
+    <footer>
+        <button class="btn-turnSo"></button>
+        <button class="btn-enrere" style="display: none;"></button>
+        <button class="btn-eliminar"></button>
+    </footer>
+</body>
+
+
+<script src="js/jquery-3.6.0.min.js"></script>
+<script src="js/jquery-ui.min.js"></script>
+<script src="js/joc.js"></script>
+<script src="js/bola.js"></script>
+<script src="js/punt.js"></script>
+<script src="js/pala.js"></script>
+<script src="js/totxo.js"></script>
+<script src="js/mur.js"></script>
+<script src="js/segment.js"></script>
+<script src="js/app.js"></script>
+<script src="js/Display.js"></script>
+
+</html>

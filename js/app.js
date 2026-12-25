@@ -7,6 +7,8 @@ let nivell = null;  //Per saber a quin nivell estem jugant (quin nivell tria lus
 let jugant = false;
 let nom = null; 
 let dis;
+let joc = null;       //Partida actual (null si encara no se n'ha jugat cap)
+let numPartida = 0;   //Identifica cada partida, per ignorar els temporitzadors de les anteriors
 // Variables de SONS    
 var so_inici = new Audio("sons/so_fons_inici.mp3");
 var so_partida = new Audio("sons/so_fons_partida.mp3");
@@ -32,8 +34,8 @@ $(document).ready(function() {
     let myCanvas = document.getElementById("joc");
     let ctx = myCanvas.getContext("2d");
     dis = new Display();
-    //Al inici del programa(quan encara no s'ha jugat cap partida), encara no hi ha cap record/registre
-    document.getElementById("topList").innerHTML = "Sense Registres";
+    //Al inici del programa mostrem els records guardats al navegador, si n'hi ha
+    document.getElementById("topList").innerHTML = dis.top5.length > 0 ? dis.escriuTop() : "Sense Registres";
     canviaMusicaDeFons("inici");
 
     //CONTROL DE BOTONS 
@@ -72,7 +74,7 @@ $(document).ready(function() {
         jugant = false;
         dis.borrarTop();
         mostrarMenu();
-        joc.clearCanvas();
+        if (joc) { joc.clearCanvas(); }
     });
 
     // Botó per activar/desactivar so (mutar / desmutar) — canvia icona SoOn/SoOff
@@ -117,7 +119,8 @@ function animacio() {
             if (dis.getVides() === 0) { acabarJoc(); }
             else {
                 if (soActiu) { so_perdVida.play(); } // suena el so de perdre vida
-                setTimeout(() => {requestAnimationFrame(animacio); }, 2000);
+                const partida = numPartida;
+                setTimeout(() => { if (partida === numPartida) { requestAnimationFrame(animacio); } }, 2000);
                 tempsEnrere(3);                
             }
         }else if (joc.guanya()) {
@@ -142,13 +145,15 @@ function animacio() {
 //Inicia la classe joc de nou,
 function nouJoc(myCanvas,ctx,nivell,dis,name, puntsAcumulats = 0){
     jugant = true;
+    numPartida++;
+    const partida = numPartida;
     joc = new Joc(myCanvas,ctx,nivell,dis, puntsAcumulats);   // per mantenir els punts acumulats
     dis.iniciPartida(name, puntsAcumulats);
     mostrarJoc();
     joc.inicialitza();
     tempsEnrere(3);
     setTimeout(() => {
-        animacio();
+        if (partida === numPartida) { animacio(); }
     },1500);    
 }
 
@@ -222,7 +227,8 @@ function tempsEnrere(segons){
         $("#contador").css("display", "block");
         if(segons===0){document.getElementById("contador").innerHTML = "GO!";}
         else{document.getElementById("contador").innerHTML = segons;}
-        setTimeout(() => {tempsEnrere(segons-1);},500);
+        const partida = numPartida;
+        setTimeout(() => { if (partida === numPartida) { tempsEnrere(segons-1); } },500);
     }
     else{
         $("#contador").css("display", "none");

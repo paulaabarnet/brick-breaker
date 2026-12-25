@@ -3,7 +3,7 @@ class Display{
         this.nom = null;
         this.punts = null;
         this.vida= null;
-        this.top5 = [];
+        this.top5 = this.carregaTop();
     }
 
     iniciPartida(nom, punts){
@@ -25,6 +25,26 @@ class Display{
     //----------Gestió TOP 5----------
     borrarTop(){ 
         this.top5 = []; 
+        this.guardaTop();
+    }
+
+    //Llegeix el top 5 guardat al navegador (localStorage)
+    carregaTop(){
+        try {
+            let guardat = JSON.parse(localStorage.getItem("top5"));
+            return Array.isArray(guardat) ? guardat : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    //Guarda el top 5 al navegador perquè no es perdi en recarregar la pàgina
+    guardaTop(){
+        try {
+            localStorage.setItem("top5", JSON.stringify(this.top5));
+        } catch (e) {
+            // Si el navegador no permet guardar dades, el top 5 només dura mentre la pàgina és oberta
+        }
     }
     
     //Actualitza el top 5 de records de partides i mostre la llista al menú
@@ -36,6 +56,8 @@ class Display{
             let nouRec ={name:this.nom, points:this.punts};
             this.top5.push(nouRec);
             this.sortByPoints(this.top5);
+            this.top5 = this.top5.slice(0, 5);
+            this.guardaTop();
             this.nom = null;
             this.punts = null;
             nouRec = null;

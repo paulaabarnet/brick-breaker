@@ -19,7 +19,7 @@ Joc de trencar totxos per al navegador, fet amb HTML, CSS i JavaScript per a l'a
 | Or | 20 punts |
 | Vermell | 1 vida extra (màxim 3) |
 
-En superar un nivell pots passar al següent i conservar els punts. El menú mostra les cinc millors puntuacions mentre la pàgina és oberta.
+En superar un nivell pots passar al següent i conservar els punts. El menú mostra les cinc millors puntuacions, que es guarden al navegador.
 
 ## Tecnologies
 

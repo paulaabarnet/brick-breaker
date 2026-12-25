@@ -45,6 +45,9 @@ $(document).ready(function() {
         //Guardem el nivell seleccionat a la variable global
         nivell = $(this).data("nvll");
         nvllBtnColor();   
+        //Si hi havia un avís, l'actualitzem
+        $("label[for=btnNivell]").css("color","");
+        if ($("#avisInici").text() !== "") { nom = $("#nomJugador").val(); mostraAvis(); }
     });
 
     //Botó Jugar
@@ -58,6 +61,7 @@ $(document).ready(function() {
         else{$("label[for=nomJugador]").css("color","#c9d7e6;");}
         if(nivell==null){$("label[for=btnNivell]").css("color"," #ff2727");}
         else{$("label[for=btnNivell]").css("color","#c9d7e6;");}
+        mostraAvis();
     });
 
     //Botó Enrere, per tornar al menú
@@ -233,6 +237,15 @@ function tempsEnrere(segons){
     else{
         $("#contador").css("display", "none");
     }
+}
+
+//Avisa l'usuari del que li falta per poder jugar (nom, nivell o tots dos)
+function mostraAvis(){
+    let avis = "";
+    if (nom === "" && nivell == null) { avis = "Escriu el teu nom i tria un nivell."; }
+    else if (nom === "") { avis = "Escriu el teu nom."; }
+    else if (nivell == null) { avis = "Tria un nivell per començar."; }
+    $("#avisInici").text(avis);
 }
 
 //Funció Ajuda per regular el format dels botons Nivell en Selecció 

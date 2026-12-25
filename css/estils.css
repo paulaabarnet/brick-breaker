@@ -231,6 +231,13 @@ button {
         0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
+/*Avís quan falta el nom o el nivell*/
+#avisInici:not(:empty){
+	margin-top: 12px;
+	font-weight: bold;
+	color: #ff8a8a;
+}
+
 /*Botons de NIVELL*/
 .btnNivell button{    
     color: rgb(26, 26, 26);

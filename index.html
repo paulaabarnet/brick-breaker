@@ -16,7 +16,7 @@
         <div id="MainIniciBox">
             <label for="nomJugador">Introdueix el teu nom: </label>
             <input type="text" id="nomJugador" name="nomJugador" placeholder="Nom d'usuari" min="1" max="20" />
-            <label>Selecciona el nivell:</label>
+            <label for="btnNivell">Selecciona el nivell:</label>
             <div class="btnNivell">
                 <button id="nvll1" data-nvll="1">Fàcil</button>
                 <button id="nvll2" data-nvll="2">Intermig</button>
@@ -24,6 +24,7 @@
             </div>
             <hr>
             <button id="btnJugar">JUGAR</button>
+            <p id="avisInici" role="alert"></p>
         </div>
         <div id="puntuacioBox">
             <h2>Top 5</h2>

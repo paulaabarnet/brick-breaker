@@ -11,10 +11,8 @@ Joc de trencar totxos per al navegador, fet amb HTML, CSS i JavaScript.
 ## Com s'hi juga
 
 1. Escriu el teu nom, tria un nivell (fàcil, intermig o difícil) i prem **JUGAR**.
-2. Mou la pala amb les fletxes esquerra i dreta del teclat.
+2. Mou la pala amb les fletxes esquerra i dreta del teclat o, al mòbil, arrossegant el dit per sobre del joc.
 3. Trenca tots els totxos abans de perdre les tres vides.
-
-El joc està pensat per a ordinador, perquè es controla amb el teclat.
 
 | Totxo | Efecte |
 | --- | --- |

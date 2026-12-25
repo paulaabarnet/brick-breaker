@@ -298,3 +298,66 @@ footer button{
 #lateral h2 {
     text-align: left;
 }
+
+/* ---PANTALLES PETITES I TÀCTILS------------------------------------------------------ */
+.nomesTactil{ display: none; }
+#joc{ touch-action: none; }   /*Arrossegar el dit pel joc no desplaça la pàgina*/
+
+@media (pointer: coarse){
+	.nomesTactil{ display: block; }
+}
+
+/*Sense espai al costat del joc: el quadre de controls passa a sota*/
+@media (max-width: 1200px){
+	body{ min-height: 100vh; }
+	aside{
+		position: static;
+		margin: 20px auto;
+		max-width: calc(100% - 80px);
+	}
+}
+
+/*Mòbils, en vertical o en horitzontal*/
+@media (max-width: 800px), (max-height: 500px){
+	body{
+		min-height: 100vh;
+		align-content: start;
+		background-position: center;
+	}
+	h1{
+		font-size: 2.5rem;
+		margin: 10px 0;
+	}
+	#pantallaInici{ flex-wrap: wrap; gap: 20px; }
+	#MainIniciBox, #puntuacioBox{ margin: 0; }
+	#MainIniciBox{ box-sizing: border-box; width: min(360px, calc(100% - 30px)); }
+	#nomJugador[type=text]{ box-sizing: border-box; height: 36px; font-size: 16px; }
+	#barraJoc{ font-size: 1.4rem; margin-bottom: -10px; }
+	#vides{ height: 50px; margin-left: 20px; }
+	#joc{
+		box-sizing: border-box;
+		width: min(740px, calc(100vw - 20px), calc((100vh - 115px) * 1.85), calc((100svh - 115px) * 1.85));
+		height: auto;
+		aspect-ratio: 740 / 400;
+		border-radius: 14px;
+	}
+	/*El compte enrere i el final de partida queden centrats sobre el joc*/
+	#zonaJoc{ position: relative; }
+	#contador, #fiJoc{
+		position: absolute;
+		top: 0;
+		height: 100%;
+		align-content: center;
+		pointer-events: none;
+	}
+	#contador{ font-size: 7rem; line-height: 1; }
+	#fiJoc button{ pointer-events: auto; }
+	#fiJoc h2{ font-size: 2.2em; }
+	#fiJoc p{ font-size: 1.2em; margin: 10px; }
+	footer{ max-width: calc(100% - 60px); }
+	footer button, footer .btn-enrere, footer .btn-eliminar{ height: 44px; width: 44px; }
+}
+
+@media (max-height: 500px){
+	h1{ font-size: 1.5rem; margin: 5px 0; }
+}

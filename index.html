@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BrickBreaker</title>
     <link rel="stylesheet" href="css/estils.css">
 
@@ -35,12 +36,14 @@
         <p id="puntuacio"></p>
         <img id="vides" src="images/Vida3.png" alt="Vides">
     </div>
+    <div id="zonaJoc">
     <canvas id="joc" style="display: none;"></canvas>
     <p id="contador" style="display: none;">3</p>
     <div id="fiJoc" style="display: none;">
         <h2 id="textJoc"></h2>
         <p id="puntsFinal"></p>
         <button id="seguentNivell" style="display: none;">Següent Nivell</button>
+    </div>
     </div>
     <aside id="lateral" style="display: none;">
         <h2>Controls</h2>
@@ -50,6 +53,7 @@
             i
             <img src="images/TeclaFletxaDrt.png" style="height:25px">
         </div>
+        <p class="nomesTactil">o arrossega el dit per sobre del joc</p>
         <hr>
         <h2>Tipus de Totxos</h2>
         <ul style="list-style: none; padding-left: 10px;">

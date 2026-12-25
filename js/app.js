@@ -100,6 +100,13 @@ $(document).ready(function() {
         }
     });
 
+    //Pantalles tàctils: la pala segueix el dit
+    $("#joc").on("pointerdown pointermove", function (e) {
+        if (!jugant || !joc || e.pointerType === "mouse") { return; }
+        const marc = myCanvas.getBoundingClientRect();
+        joc.pala.centraA((e.clientX - marc.left) * myCanvas.width / marc.width);
+    });
+
     // Botó Següent Nivell (apareix quan guanyes una partida, per passar al següent nivell)
     $("#seguentNivell").click(function () {
     if (soActiu) { so_click.currentTime = 0; so_click.play().catch(() => {}); }
@@ -114,34 +121,58 @@ $(document).ready(function() {
 });
 
 //-----------------------------------------RECURSIVITAT de JOC----------------------------------------
-function animacio() {
-    if(jugant===true){
-        if (joc.update()) { //Si la bola toca el terra
-            joc.PerdVida(); //La bola i la pala tornan al lloc inicial
-            dis.perdVida(); //REstem la viad a la variable del display
-            document.getElementById("vides").src = "images/Vida" + dis.getVides() + ".png"; //Es treu una vida a l'imatge
-            if (dis.getVides() === 0) { acabarJoc(); }
-            else {
-                if (soActiu) { so_perdVida.play(); } // suena el so de perdre vida
-                const partida = numPartida;
-                setTimeout(() => { if (partida === numPartida) { requestAnimationFrame(animacio); } }, 2000);
-                tempsEnrere(3);                
-            }
-        }else if (joc.guanya()) {
-            acabarJoc();
-        }else { 
-            //Si la bola no ha tocat el terra
-            // Comprovar si hi ha vides extra obtingudes
-            let vidaExtra = joc.getVidaExtra();
-            if (vidaExtra > 0 && dis.getVides() < 3) {
-                dis.guanyarVida();
-                document.getElementById("vides").src = "images/Vida" + dis.getVides() + ".png";
-            }
-            joc.updatePunts();
-            $("#puntuacio").text("Punts: " + dis.getPunts());
-            requestAnimationFrame(animacio);
+//El joc avança sempre 60 passos per segon, perquè la velocitat no depengui dels Hz de la pantalla
+const DURADA_PAS = 1000 / 60;
+let tempsAnterior = null;   //Moment de l'últim fotograma (null si el joc acaba de començar o de reprendre's)
+let tempsPendent = 0;       //Temps que encara no s'ha convertit en passos
+
+function animacio(ara = performance.now()) {
+    let transcorregut = tempsAnterior === null ? DURADA_PAS : ara - tempsAnterior;
+    //A 60 Hz fem exactament un pas per fotograma, encara que el temps variï una mica
+    if (Math.abs(transcorregut - DURADA_PAS) < 2) { transcorregut = DURADA_PAS; }
+    tempsAnterior = ara;
+    tempsPendent += Math.min(transcorregut, 100);   //Si la pestanya ha estat amagada, no recuperem tot el temps
+    while (tempsPendent >= DURADA_PAS - 0.001) {
+        tempsPendent -= DURADA_PAS;
+        if (!pasJoc()) {
+            tempsAnterior = null;
+            tempsPendent = 0;
+            return;
         }
     }
+    requestAnimationFrame(animacio);
+}
+
+//Fa un pas del joc. Retorna true si la partida continua
+function pasJoc() {
+    if(jugant!==true){ return false; }
+    if (joc.update()) { //Si la bola toca el terra
+        joc.PerdVida(); //La bola i la pala tornan al lloc inicial
+        dis.perdVida(); //REstem la viad a la variable del display
+        document.getElementById("vides").src = "images/Vida" + dis.getVides() + ".png"; //Es treu una vida a l'imatge
+        if (dis.getVides() === 0) { acabarJoc(); }
+        else {
+            if (soActiu) { so_perdVida.play(); } // suena el so de perdre vida
+            const partida = numPartida;
+            setTimeout(() => { if (partida === numPartida) { requestAnimationFrame(animacio); } }, 2000);
+            tempsEnrere(3);                
+        }
+        return false;
+    }
+    if (joc.guanya()) {
+        acabarJoc();
+        return false;
+    }
+    //Si la bola no ha tocat el terra
+    // Comprovar si hi ha vides extra obtingudes
+    let vidaExtra = joc.getVidaExtra();
+    if (vidaExtra > 0 && dis.getVides() < 3) {
+        dis.guanyarVida();
+        document.getElementById("vides").src = "images/Vida" + dis.getVides() + ".png";
+    }
+    joc.updatePunts();
+    $("#puntuacio").text("Punts: " + dis.getPunts());
+    return true;
 }
 
 
@@ -150,6 +181,8 @@ function animacio() {
 function nouJoc(myCanvas,ctx,nivell,dis,name, puntsAcumulats = 0){
     jugant = true;
     numPartida++;
+    tempsAnterior = null;
+    tempsPendent = 0;
     const partida = numPartida;
     joc = new Joc(myCanvas,ctx,nivell,dis, puntsAcumulats);   // per mantenir els punts acumulats
     dis.iniciPartida(name, puntsAcumulats);

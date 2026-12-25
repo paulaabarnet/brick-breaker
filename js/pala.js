@@ -22,8 +22,17 @@ class Pala {
         if(this.key.RIGHT.pressed) {
             this.mou(2, 0);
         }
-        
-        // Límits 
+        this.limita();
+    }
+
+    // Centra la pala en una posició horitzontal (control tàctil)
+    centraA(x){
+        this.posicio.x = x - this.amplada / 2;
+        this.limita();
+    }
+
+    // Límits: la pala no pot sortir del canvas
+    limita(){
         if(this.posicio.x < 0) {
             this.posicio.x = 0;
         }

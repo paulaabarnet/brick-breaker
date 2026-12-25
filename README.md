@@ -14,6 +14,8 @@ Joc de trencar totxos per al navegador, fet amb HTML, CSS i JavaScript.
 2. Mou la pala amb les fletxes esquerra i dreta del teclat.
 3. Trenca tots els totxos abans de perdre les tres vides.
 
+El joc està pensat per a ordinador, perquè es controla amb el teclat.
+
 | Totxo | Efecte |
 | --- | --- |
 | Gris | 5 punts |
